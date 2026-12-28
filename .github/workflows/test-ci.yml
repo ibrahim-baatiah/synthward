@@ -17,9 +17,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
       - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/0.14.0/install.sh | sh
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.14.0"
       - name: Install Dependencies
-        run: uv sync --locked
+        run: uv sync --locked --no-build
       - name: Run test
         run: uv run pytest
       - name: Run ruff lint
