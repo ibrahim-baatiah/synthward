@@ -1,4 +1,4 @@
-def normalize_gender(raw: str) -> str:
+def normalize_gender(raw: str) -> int:
     formatted_gender = raw.strip().lower()
 
     accepted_genders = {"m": "male", "male": "male", "f": "female", "female": "female"}
