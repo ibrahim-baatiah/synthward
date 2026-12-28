@@ -1,7 +1,7 @@
 [project]
 name = "synthward"
 version = "0.1.0"
-description = "Add your description here"
+description = "Governed healthcare lakehouse with ML and a GenAI agent, on synthetic patient data."
 readme = "README.md"
 authors = [
     { name = "Ibrahim Baatiah", email = "ibrahimbaatiah@gmail.com" }
