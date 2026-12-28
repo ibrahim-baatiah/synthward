@@ -1,10 +1,8 @@
 # synthward
 
-[![CI](https://github.com/ibrahim-baatiah/synthward/actions/workflows/test-ci.yml/badge.svg)](https://github.com/ibrahim-baatiah/synthward/actions/workflows/test-ci.yml)
-
 Governed healthcare lakehouse with ML and a GenAI agent, on synthetic patient data.
 
-> **Status:** early work in progress. M0 (Python project setup and CI) is nearly done. M1 to M6 are planned, not built yet.
+> **Status:** early work in progress (M0: Python project setup). Most of what's below is the plan, not finished work.
 
 ## The idea
 
@@ -16,26 +14,26 @@ All data is synthetic, generated with [Synthea](https://github.com/syntheticheal
 
 ## Roadmap
 
-| #   | Milestone                                                                               | What it proves                     | Status         |
-| --- | --------------------------------------------------------------------------------------- | ---------------------------------- | -------------- |
-| M0  | Python project foundations: uv, layout, pytest, linting, type checking, CI              | Python engineering                 | 🟡 In progress |
-| M1  | Ingest Synthea into a local lakehouse with Python/PySpark pipelines                     | PySpark, SQL, data pipelines       | ⬜             |
-| M2  | De-identify PHI before analysts see it, enforced by data contracts                      | Sensitive data handling            | ⬜             |
-| M3  | Semantic layer (table/column docs, metrics) and access controls                         | Data foundation for agents         | ⬜             |
-| M4  | Train, evaluate, deploy, and monitor a model tied to a business metric                  | ML infrastructure                  | ⬜             |
-| M5  | GenAI agent that answers questions over governed data only, with evals                  | Generative AI agents               | ⬜             |
-| M6  | Port to GCP and migrate a legacy Spark job, with a before/after cost and runtime report | Cloud migration, price-performance | ⬜             |
+| # | Milestone | What it proves | Status |
+|---|---|---|---|
+| M0 | Python project foundations: uv, layout, pytest, linting, type checking | Python engineering | 🟡 In progress |
+| M1 | Ingest Synthea into a local lakehouse with Python/PySpark pipelines | PySpark, SQL, data pipelines | ⬜ |
+| M2 | De-identify PHI before analysts see it, enforced by data contracts | Sensitive data handling | ⬜ |
+| M3 | Semantic layer (table/column docs, metrics) and access controls | Data foundation for agents | ⬜ |
+| M4 | Train, evaluate, deploy, and monitor a model tied to a business metric | ML infrastructure | ⬜ |
+| M5 | GenAI agent that answers questions over governed data only, with evals | Generative AI agents | ⬜ |
+| M6 | Port to GCP and migrate a legacy Spark job, with a before/after cost and runtime report | Cloud migration, price-performance | ⬜ |
 
 ## Approach
 
 - **Local first, cloud second.** Everything runs on a laptop (8 GB RAM) first, so I learn the engines before managed services hide them. Then it moves to Google Cloud (BigQuery, Managed Spark).
-- **Verified at every step.** GitHub Actions runs pytest, ruff and pyright on every pull request and every push to `main`. Data contracts, which will check that the data is safe, are planned.
+- **Verified at every step.** pytest checks that the code works. Data contracts check that the data is safe. GitHub Actions runs both on every push (planned).
 
 ## Tech stack
 
-**Now:** Python 3.13 · uv · pytest · ruff · pyright (strict) · GitHub Actions
+**Now:** Python 3.13 · uv · pytest · ruff · pyright (strict)
 
-**Planned:** PySpark · data contracts (pandera or Great Expectations, TBD) · scikit-learn / PyTorch · an LLM agent framework (TBD) · GCP (BigQuery, Managed Spark)
+**Planned:** PySpark · data contracts (pandera or Great Expectations, TBD) · scikit-learn / PyTorch · an LLM agent framework (TBD) · GitHub Actions · GCP (BigQuery, Managed Spark)
 
 ## Getting started
 
@@ -59,9 +57,8 @@ uv run pyright         # type check
 ## Project layout
 
 ```
-.github/workflows/   # CI workflow
-src/synthward/       # package code
-tests/               # pytest tests
+src/synthward/   # package code
+tests/           # pytest tests
 ```
 
 ## Design decisions
@@ -76,6 +73,6 @@ tests/               # pytest tests
 ## Learning resources
 
 - [DataTalksClub Data Engineering Zoomcamp](https://github.com/DataTalksClub/data-engineering-zoomcamp)
-- _Learning Spark, 2nd ed._ (Damji et al.)
-- _Hands-On Machine Learning with Scikit-Learn and PyTorch_ (Géron)
-- Andrej Karpathy's _Neural Networks: Zero to Hero_
+- *Learning Spark, 2nd ed.* (Damji et al.)
+- *Hands-On Machine Learning with Scikit-Learn and PyTorch* (Géron)
+- Andrej Karpathy's *Neural Networks: Zero to Hero*
