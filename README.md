@@ -1,9 +1,10 @@
 # synthward
 
+[![CI](https://github.com/ibrahim-baatiah/synthward/actions/workflows/test-ci.yml/badge.svg)](https://github.com/ibrahim-baatiah/synthward/actions/workflows/test-ci.yml)
+
 Governed healthcare lakehouse with ML and a GenAI agent, on synthetic patient data.
 
-> **Status:** early work in progress (M0: Python project setup). Most of what's below is the plan, not finished work.
-> [![Test before merging to main](https://github.com/ibrahim-baatiah/synthward/actions/workflows/test-ci.yml/badge.svg)](https://github.com/ibrahim-baatiah/synthward/actions/workflows/test-ci.yml)
+> **Status:** early work in progress. M0 (Python project setup and CI) is nearly done. M1 to M6 are planned, not built yet.
 
 ## The idea
 
@@ -17,7 +18,7 @@ All data is synthetic, generated with [Synthea](https://github.com/syntheticheal
 
 | #   | Milestone                                                                               | What it proves                     | Status         |
 | --- | --------------------------------------------------------------------------------------- | ---------------------------------- | -------------- |
-| M0  | Python project foundations: uv, layout, pytest, linting, type checking                  | Python engineering                 | 🟡 In progress |
+| M0  | Python project foundations: uv, layout, pytest, linting, type checking, CI              | Python engineering                 | 🟡 In progress |
 | M1  | Ingest Synthea into a local lakehouse with Python/PySpark pipelines                     | PySpark, SQL, data pipelines       | ⬜             |
 | M2  | De-identify PHI before analysts see it, enforced by data contracts                      | Sensitive data handling            | ⬜             |
 | M3  | Semantic layer (table/column docs, metrics) and access controls                         | Data foundation for agents         | ⬜             |
@@ -28,13 +29,13 @@ All data is synthetic, generated with [Synthea](https://github.com/syntheticheal
 ## Approach
 
 - **Local first, cloud second.** Everything runs on a laptop (8 GB RAM) first, so I learn the engines before managed services hide them. Then it moves to Google Cloud (BigQuery, Managed Spark).
-- **Verified at every step.** pytest checks that the code works. Data contracts check that the data is safe. GitHub Actions runs both on every push (planned).
+- **Verified at every step.** GitHub Actions runs pytest, ruff and pyright on every pull request and every push to `main`. Data contracts, which will check that the data is safe, are planned.
 
 ## Tech stack
 
-**Now:** Python 3.13 · uv · pytest · ruff · pyright (strict)
+**Now:** Python 3.13 · uv · pytest · ruff · pyright (strict) · GitHub Actions
 
-**Planned:** PySpark · data contracts (pandera or Great Expectations, TBD) · scikit-learn / PyTorch · an LLM agent framework (TBD) · GitHub Actions · GCP (BigQuery, Managed Spark)
+**Planned:** PySpark · data contracts (pandera or Great Expectations, TBD) · scikit-learn / PyTorch · an LLM agent framework (TBD) · GCP (BigQuery, Managed Spark)
 
 ## Getting started
 
@@ -58,8 +59,9 @@ uv run pyright         # type check
 ## Project layout
 
 ```
-src/synthward/   # package code
-tests/           # pytest tests
+.github/workflows/   # CI workflow
+src/synthward/       # package code
+tests/               # pytest tests
 ```
 
 ## Design decisions
