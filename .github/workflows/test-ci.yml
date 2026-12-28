@@ -15,18 +15,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v7
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - name: Install uv
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           version: "0.14.0"
       - name: Install Dependencies
         run: uv sync --locked --no-build
-      - name: Run test
-        run: uv run pytest
-      - name: Run ruff lint
-        run: uv run ruff check .
-      - name: Run format check
-        run: uv run ruff format --check .
-      - name: Run type check
-        run: uv run pyright
+
+      - name: Ruff lint
+        run: uv run --locked --no-build ruff check .
+
+      - name: Ruff format
+        run: uv run --locked --no-build ruff format --check .
+
+      - name: Type checking
+        run: uv run --locked --no-build pyright
+
+      - name: Run tests
+        run: uv run --locked --no-build pytest
